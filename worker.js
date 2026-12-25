@@ -4,7 +4,7 @@ import { loadPyodide } from './vendor/pyodide/pyodide.mjs';
 const early = [];
 self.onmessage = (e) => early.push(e);
 try {
-  const code = fetch(new URL('./game.zip?v=c9a72dcbdd', import.meta.url)).then((r) => { if (!r.ok) throw new Error(`game.zip: HTTP ${r.status}`); return r.arrayBuffer(); });
+  const code = fetch(new URL('./game.zip?v=2b36834030', import.meta.url)).then((r) => { if (!r.ok) throw new Error(`game.zip: HTTP ${r.status}`); return r.arrayBuffer(); });
   const py = await loadPyodide({ indexURL: new URL('./vendor/pyodide/', import.meta.url).href, packages: ['numpy'] });
   py.unpackArchive(await code, 'zip');
   py.pyimport('second_spring.worker.main').start(early);

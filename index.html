@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a120f">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=c9a72dcbdd">
-<link rel="stylesheet" href="panels.css?v=c9a72dcbdd">
+<link rel="stylesheet" href="style.css?v=2b36834030">
+<link rel="stylesheet" href="panels.css?v=2b36834030">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@ function notBegun() {
     : 'A file of the game is missing, or the web server sends it as the wrong type: .js and .mjs have to be text/javascript.\nThe browser\'s console (F12) names the file.';
 }
 function begin() {
-  const script = Object.assign(document.createElement('script'), { type: 'module', src: 'boot.js?v=c9a72dcbdd', onerror: notBegun });
+  const script = Object.assign(document.createElement('script'), { type: 'module', src: 'boot.js?v=2b36834030', onerror: notBegun });
   document.body.append(script);
 }
 // A friend's reply to an invite can be opened as a link. It belongs to the tab in which the host is playing (net/tabs.py), so it is handed over there, and no

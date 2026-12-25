@@ -21,10 +21,10 @@ globalThis.THREE = { ...THREE, EffectComposer, RenderPass, ShaderPass, UnrealBlo
 try {
   // The worker boots in parallel. Until client/bridge.py takes over, keep what it says: a failure must not get lost.
   const inbox = globalThis.simInbox = [];
-  const worker = globalThis.simWorker = new Worker(new URL('./worker.js?v=c9a72dcbdd', import.meta.url), { type: 'module' });
+  const worker = globalThis.simWorker = new Worker(new URL('./worker.js?v=2b36834030', import.meta.url), { type: 'module' });
   worker.onmessage = (e) => inbox.push(e.data);
   worker.onerror = (e) => inbox.push({ j: JSON.stringify({ t: 'fatal', phase: 'init', message: e.message || 'The simulation could not start' }), b: [] });
-  const code = fetch(new URL('./game.zip?v=c9a72dcbdd', import.meta.url)).then((r) => { if (!r.ok) throw new Error(`game.zip: HTTP ${r.status}`); return r.arrayBuffer(); });
+  const code = fetch(new URL('./game.zip?v=2b36834030', import.meta.url)).then((r) => { if (!r.ok) throw new Error(`game.zip: HTTP ${r.status}`); return r.arrayBuffer(); });
   status('Carrying water');
   const py = await loadPyodide({ indexURL: new URL('./vendor/pyodide/', import.meta.url).href, packages: ['numpy'] });
   status('Unpacking the hold');
